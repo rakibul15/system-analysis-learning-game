@@ -37,6 +37,22 @@ CI runs on every push to `main` and on every pull request:
 - a production build, then a check that the first download stays within its size budget;
 - end-to-end tests (Playwright) on desktop and phone.
 
+## How I built it
+
+I built ParcelGo with Claude, Anthropic's AI coding assistant, and Claude wrote the code: it is the author of 61 commits and co-author of every other commit that changes the game. My part was deciding what the game should be, and making sure what came back was right.
+
+**What I decided**
+
+- The idea: a delivery city where each level teaches one idea from Alex Xu's *System Design Interview*, with a bonus chapter from Martin Kleppmann's *Designing Data-Intensive Applications*.
+- The shape of a level: six steps from briefing to boss round, with confidence marking so that a lucky guess doesn't count as knowing.
+- The order of the work: a pilot of one level (Level 3, load balancing) to prove the traffic engine, then all 30 main levels, then the practice, builder, incident and mock-interview modes.
+
+**How the work was checked**
+
+- Until 18 November, work went straight to `main`. Since then every change has come as a pull request: 21 so far, and every one passed type checks, unit tests, a production build within its size budget, and the Playwright end-to-end tests on desktop and phone.
+- Tests guard the things generated content gets subtly wrong. The missions of the 18 spec-driven simulators are played through to prove each can be completed. The English levels must have exactly the same structure as the Bengali ones. And the right answer can't stand out by its length: it must be shorter than 1.5× the longest wrong option, in both languages, a test added when the answers turned out to be guessable that way.
+- Speed is measured rather than assumed: switching chapter tabs on the map went from 3.8 s to 80 ms Interaction to Next Paint (INP) on a CPU slowed 4×.
+
 ## Running it
 
 ```bash
