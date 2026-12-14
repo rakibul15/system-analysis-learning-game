@@ -1,6 +1,6 @@
 # ParcelGo: learn system design by playing
 
-A delivery city where every level teaches a system-design idea, based on Alex Xu's *System Design Interview*, Volumes 1 and 2.
+A delivery city where every level teaches a system-design idea, based on Alex Xu's *System Design Interview*, Volumes 1 and 2, with a bonus chapter based on Martin Kleppmann's *Designing Data-Intensive Applications*.
 
 **▶ Play: [parcelgo-system-design.vercel.app](https://parcelgo-system-design.vercel.app)**
 
@@ -10,7 +10,7 @@ A delivery city where every level teaches a system-design idea, based on Alex Xu
 
 ## What's in it
 
-30 levels across six chapters. Each level has six steps: briefing → estimate → animated lesson (two checkpoints) → simulator (one per level, with 3 missions) → boss round (5 questions) → result. Answers use confidence marking (sure or guess).
+41 levels across seven chapters: 30 in the six main chapters and 11 in the bonus chapter. Each level has six steps: briefing → estimate → animated lesson (two checkpoints) → simulator (one per level, with 3 missions) → boss round (5 questions) → result. Answers use confidence marking (sure or guess).
 
 | Screen | What it does |
 |---|---|
@@ -61,7 +61,7 @@ src/
                   sims/ — 11 hand-built simulators (cache, rate limiter, hash ring …)
                   knob/ — declarative engine + 18 specs; tests prove every mission can be completed
                   registry.ts — lazy-loads the component named by a level's `simulator` id
-  content/        data for the 30 levels (levels/ch1–ch6.ts), validated with Zod schemas; the first option is always the correct one, and the UI shuffles them
+  content/        data for the 41 levels (levels/ch1–ch7.ts, ch7ddia.ts), validated with Zod schemas; the first option is always the correct one, and the UI shuffles them
 ```
 
 ### Traffic engine
@@ -81,7 +81,7 @@ ParcelGo: delivery city-তে খেলে system design শেখা (Alex Xu-
 
 > Google login শুধু এই ঠিকানায় চলে। পুরোনো ঠিকানা (`system-analysis-learning-game.vercel.app`) খুললে app নিজেই এখানে নিয়ে আসে।
 
-ছয় অধ্যায়ে ৩০টা level। প্রতিটা level-এ ছয় ধাপ: ব্রিফিং → অনুমান → animated lesson (দুটো checkpoint) → simulator (প্রতিটা level-এর নিজের, ৩টা mission) → boss (৫ প্রশ্ন) → ফল। নম্বর confidence marking-এ (নিশ্চিত/আন্দাজ)।
+সাত অধ্যায়ে ৪১টা level। প্রতিটা level-এ ছয় ধাপ: ব্রিফিং → অনুমান → animated lesson (দুটো checkpoint) → simulator (প্রতিটা level-এর নিজের, ৩টা mission) → boss (৫ প্রশ্ন) → ফল। নম্বর confidence marking-এ (নিশ্চিত/আন্দাজ)।
 
 Screen:
 - **শহর**: অধ্যায় অনুযায়ী map
@@ -121,7 +121,7 @@ src/
                   sims/ — ১১টা হাতে বানানো simulator (cache, rate limiter, hash ring …)
                   knob/ — declarative engine + ১৮টা spec; test প্রমাণ করে প্রতিটা mission সম্ভব
                   registry.ts — level-এর `simulator` id থেকে lazy-loaded component
-  content/        ৩০ level-এর ডেটা (levels/ch1–ch6.ts), Zod schema দিয়ে যাচাই; প্রথম option-ই সঠিক, UI shuffle করে
+  content/        ৪১ level-এর ডেটা (levels/ch1–ch7.ts, ch7ddia.ts), Zod schema দিয়ে যাচাই; প্রথম option-ই সঠিক, UI shuffle করে
 ```
 
 #### Traffic engine
