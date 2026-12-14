@@ -1,4 +1,79 @@
-# System analysis learning with playing games
+# ParcelGo: learn system design by playing
+
+A delivery city where every level teaches a system-design idea, based on Alex Xu's *System Design Interview*, Volumes 1 and 2.
+
+**▶ Play: [parcelgo-system-design.vercel.app](https://parcelgo-system-design.vercel.app)**
+
+> Google sign-in works only at this address. The old address (`system-analysis-learning-game.vercel.app`) redirects here.
+
+[বাংলায় পড়ুন ↓](#বাংলা)
+
+## What's in it
+
+30 levels across six chapters. Each level has six steps: briefing → estimate → animated lesson (two checkpoints) → simulator (one per level, with 3 missions) → boss round (5 questions) → result. Answers use confidence marking (sure or guess).
+
+| Screen | What it does |
+|---|---|
+| City | Map of the chapters |
+| Level | The six steps above |
+| Practice | Estimation drills, design challenges, explain-aloud practice, and a lab to replay any simulator |
+| Builder | Draw an architecture by placing parts and dragging arrows; rules check it (6 briefs) |
+| Incident | Read a production alert, dashboards and logs, then make three decisions (8 incidents) |
+| Mock | A 45-minute interview in five stages, with interviewer questions and a rubric at the end |
+| Review | Spaced repetition at 1, 3, 7, 16 and 35 days |
+| Profile | Interview readiness, mastery, export and import |
+
+It installs as a PWA and works offline after the first visit. It has sound, which can be turned off from the header.
+
+**Languages:** Bengali and English, switched with the `EN` / `বাং` button in the header. English level content lives in `src/content/levels/en/`, and interface text goes through `tr(bn, en)` (`src/shared/lib/i18n.ts`). Tests check that levels have the same structure in both languages and that no Bengali text is left in the English version.
+
+## Quality checks
+
+CI runs on every push to `main` and on every pull request:
+
+- type checks and unit tests (Vitest);
+- a check that screens use colour tokens, not raw colours;
+- a check that generated content metadata is up to date;
+- a production build, then a check that the first download stays within its size budget;
+- end-to-end tests (Playwright) on desktop and phone.
+
+## Running it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # engine tests
+npm run build      # dist/ — runs on any static host (hash URLs)
+```
+
+## Structure (Feature-Sliced Design + simulators + content)
+
+```
+src/
+  app/            router, global styles, design tokens (Tailwind @theme)
+  pages/          map/, level/, review/, practice/, builder/, incident/, mock/, profile/
+  widgets/        traffic-stage/, lesson-player/, city-map/
+  features/       estimation drill, practice prompts, builder rules, incidents, mock script
+  entities/       progress/ (Zustand, saved to localStorage, versioned)
+  shared/lib/     Bengali numerals, easing
+  simulators/     traffic/ — pure TypeScript engine, with tests
+                  frame/ — one layout shared by every simulator (controls, picture, numbers, missions)
+                  sims/ — 11 hand-built simulators (cache, rate limiter, hash ring …)
+                  knob/ — declarative engine + 18 specs; tests prove every mission can be completed
+                  registry.ts — lazy-loads the component named by a level's `simulator` id
+  content/        data for the 30 levels (levels/ch1–ch6.ts), validated with Zod schemas; the first option is always the correct one, and the UI shuffles them
+```
+
+### Traffic engine
+
+Every traffic-style level runs on one engine; a level only changes the rules
+(`TrafficRules`: how many hubs, their capacity, how fast parcels arrive, which hub fails and when,
+who routes — the player or round robin — and whether there are health checks).
+A new level means new rules and text in `src/content/levels/`, with no change to the engine.
+
+---
+
+## বাংলা
 
 ParcelGo: delivery city-তে খেলে system design শেখা (Alex Xu-র *System Design Interview* Vol 1 ও 2 অবলম্বনে)।
 
@@ -22,7 +97,7 @@ Install করা যায় (PWA), একবার খোলার পর off
 
 **ভাষা:** বাংলা আর English। Header-এর `EN` / `বাং` বোতামে বদলায়। Level content `src/content/levels/en/`-এ, interface-এর লেখা `tr(bn, en)` দিয়ে (`src/shared/lib/i18n.ts`)। Test নিশ্চিত করে দুই ভাষার level-এর গঠন হুবহু এক আর English-এ কোনো বাংলা লেখা বাকি নেই।
 
-## চালানো
+### চালানো
 
 ```bash
 npm install
@@ -31,7 +106,7 @@ npm test           # engine-এর test
 npm run build      # dist/ — যেকোনো static host-এ চলে (hash URL)
 ```
 
-## গঠন (Feature-Sliced Design + simulators + content)
+### গঠন (Feature-Sliced Design + simulators + content)
 
 ```
 src/
@@ -49,7 +124,7 @@ src/
   content/        ৩০ level-এর ডেটা (levels/ch1–ch6.ts), Zod schema দিয়ে যাচাই; প্রথম option-ই সঠিক, UI shuffle করে
 ```
 
-### Traffic engine
+#### Traffic engine
 
 সব traffic-ধাঁচের level একটাই engine-এ চলে; level শুধু নিয়ম বদলায়
 (`TrafficRules`: কতগুলো hub, ধারণক্ষমতা, parcel কত দ্রুত আসে, কোন hub কখন বিগড়ায়,
